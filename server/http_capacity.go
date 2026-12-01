@@ -26,7 +26,7 @@ func registerCapacityRoutes(api *mux.Router, s site.API) {
 		{"POST", "/capacitycookingweekday/{value:[0-9:,-]+|none}", stringHandler(cs.SetCapacityCookingWeekday, cs.GetCapacityCookingWeekday)},
 		{"POST", "/capacitycookingweekend/{value:[0-9:,-]+|none}", stringHandler(cs.SetCapacityCookingWeekend, cs.GetCapacityCookingWeekend)},
 	} {
-		api.Methods(r.Methods()...).Path(r.Pattern).Handler(r.HandlerFunc)
+		api.Methods(r.Method).Path(r.Pattern).Handler(r.HandlerFunc)
 	}
 
 	bs, ok := s.(site.CapacityBatteryAPI)
@@ -40,7 +40,7 @@ func registerCapacityRoutes(api *mux.Router, s site.API) {
 		{"POST", "/capacitygridcharge/{value:[a-z]+}", boolHandler(bs.SetCapacityGridCharge, bs.GetCapacityGridCharge)},
 		{"POST", "/capacitybatterypower/{name:[a-zA-Z0-9_.:-]+}/{value:[0-9.]+}", capacityBatteryPowerHandler(bs)},
 	} {
-		api.Methods(r.Methods()...).Path(r.Pattern).Handler(r.HandlerFunc)
+		api.Methods(r.Method).Path(r.Pattern).Handler(r.HandlerFunc)
 	}
 }
 
