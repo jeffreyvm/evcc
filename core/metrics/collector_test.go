@@ -962,3 +962,17 @@ func TestCollectorLateLoadpointReadingNotRecovered(t *testing.T) {
 		require.Equal(t, slotMeasured, s.Recovered, "slot %d", s.Timestamp)
 	}
 }
+
+func TestCollectorSetIsTemp(t *testing.T) {
+	require.NoError(t, db.NewInstance("sqlite", ":memory:"))
+	require.NoError(t, SetupSchema())
+
+	col, err := NewCollector(Loadpoint, "heater", "")
+	require.NoError(t, err)
+	require.NoError(t, col.SetIsTemp(true))
+
+	// a new collector for the same entity sees the flag without any reading
+	col, err = NewCollector(Loadpoint, "heater", "")
+	require.NoError(t, err)
+	require.True(t, col.entity.IsTemp)
+}

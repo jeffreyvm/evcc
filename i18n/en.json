@@ -672,6 +672,7 @@
         "heating": "Add heating device"
       },
       "addMeter": "Add meter",
+      "addTempSensor": "Add temperature sensor",
       "advancedConfig": "Advanced configuration",
       "cancel": "Cancel",
       "chargerError": {
@@ -768,6 +769,8 @@
       "solarTitle": "Solar surplus behaviour",
       "temperatureRangeHelp": "Display range for the temperature bar. Does not affect control.",
       "temperatureRangeTitle": "Temperature range",
+      "tempSensorHelp": "External sensor. Replaces the temperature reported by the device.",
+      "tempSensorLabel": "Dedicated temperature sensor",
       "thresholdDisableDelayHelp": "Stops when there is not enough surplus for {delay}.",
       "thresholdDisableDelayLabel": "Disable delay",
       "thresholdDisableHelpInvalid": "Please use a positive value.",
@@ -1193,6 +1196,15 @@
         "description": "Displayed on main screen and browser tab.",
         "label": "Title"
       },
+      "timezone": {
+        "description": "All times are shown and scheduled in this time zone, on every device.",
+        "invalid": "Unknown time zone.",
+        "label": "Time zone",
+        "notice": "Time zone not set",
+        "system": "System time zone ({timezone})",
+        "systemUnknown": "System time zone",
+        "warning": "Not set yet. Select the time zone of your site and save."
+      },
       "title": "Site"
     },
     "sponsor": {
@@ -1350,6 +1362,13 @@
     "telemetry": {
       "description": "Configure data sharing to help improve evcc. Your privacy is important to us and participation is completely optional.",
       "title": "Telemetry"
+    },
+    "tempsensor": {
+      "generic": "Generic integrations",
+      "specific": "Specific integrations",
+      "template": "Manufacturer",
+      "titleAdd": "Add Temperature Sensor",
+      "titleEdit": "Edit Temperature Sensor"
     },
     "validation": {
       "failed": "failed",
@@ -1556,14 +1575,11 @@
     "consumers": {
       "chart": {
         "bars": "Bars",
-        "pattern": "Pattern"
+        "pattern": "Pattern",
+        "treemap": "Treemap"
       },
       "cost": "Cost",
-      "others": "Others",
-      "view": {
-        "river": "River",
-        "treemap": "Treemap"
-      }
+      "others": "Others"
     },
     "direction": {
       "battery": {
@@ -1660,13 +1676,13 @@
     "stat": {
       "autarky": "Self-sufficiency",
       "co2Saved": "CO₂ saved",
-      "co2SavedTooltip": "Compared to drawing the consumed {energy} from the grid.",
+      "co2SavedTooltip": "Compared to {energy} at this period's average grid CO₂ intensity.",
       "configure": "Configure now",
       "fromGrid": "{value} from grid",
       "noCo2": "No CO₂ data.",
       "noPrice": "No price data.",
       "savings": "Savings",
-      "savingsTooltip": "Compared to buying the consumed {energy} from the grid.",
+      "savingsTooltip": "Compared to {energy} at this period's average grid price.",
       "versus": "{value} vs. {reference}"
     },
     "summary": "Summary",
