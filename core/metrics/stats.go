@@ -103,17 +103,16 @@ func (c *Collector) EnergyStats() (EnergyStats, error) {
 // slotStart, nil for days without a slot. Queried by group so a replaced meter keeps the month.
 func dailyPeakEnergy(group string, slotStart time.Time) ([]*float64, error) {
 	type row struct {
-		Day    int
+		Ts     int64
 		Energy float64
 	}
 
 	var rows []row
 	err := db.Instance.Table("meters m").
-		Select(`CAST(strftime('%d', m.ts, 'unixepoch', 'localtime') AS INTEGER) AS day, MAX(m.energy) AS energy`).
+		Select("m.ts AS ts, m.energy AS energy").
 		Joins("JOIN entities e ON m.meter = e.id").
 		Where(`e."group" = ? AND m.ts >= ? AND m.ts < ? AND COALESCE(m.recovered, 0) = 0`,
 			group, now.With(slotStart).BeginningOfMonth().Unix(), slotStart.Unix()).
-		Group("day").
 		Scan(&rows).Error
 	if err != nil {
 		return nil, err
@@ -121,8 +120,9 @@ func dailyPeakEnergy(group string, slotStart time.Time) ([]*float64, error) {
 
 	days := make([]*float64, slotStart.Day())
 	for _, r := range rows {
-		if r.Day >= 1 && r.Day <= len(days) {
-			days[r.Day-1] = &r.Energy
+		i := time.Unix(r.Ts, 0).In(slotStart.Location()).Day() - 1
+		if i >= 0 && i < len(days) && (days[i] == nil || r.Energy > *days[i]) {
+			days[i] = new(r.Energy)
 		}
 	}
 

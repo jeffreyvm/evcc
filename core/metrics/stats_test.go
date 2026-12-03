@@ -85,7 +85,13 @@ func TestPeriodStatsEmpty(t *testing.T) {
 func TestCollectorDailyPeakEnergy(t *testing.T) {
 	clock := clock.NewMock()
 
-	loc := time.Now().Location()
+	// days follow the instance time zone, not the system one SQLite would use
+	loc, err := time.LoadLocation("Pacific/Auckland")
+	require.NoError(t, err)
+	local := time.Local
+	time.Local = loc
+	t.Cleanup(func() { time.Local = local })
+
 	day := func(d int, hour, min int) time.Time {
 		return time.Date(2026, 11, d, hour, min, 0, 0, loc)
 	}

@@ -421,9 +421,8 @@ func (site *Site) capacityVehicleState() capacity.VehicleState {
 }
 
 // profileSeries maps a 96 slot day profile in kWh to W per slot for n slots from the slot
-// containing at. The profile is indexed by local wall clock as its query groups it (SQLite
-// localtime, the process time zone), so looking up each slot by its wall clock keeps the
-// profile in place on days with 92 or 100 slots.
+// containing at. The profile is indexed by wall clock in the instance time zone, so looking
+// up each slot by its wall clock keeps the profile in place on days with 92 or 100 slots.
 func profileSeries(profile *[96]float64, at time.Time, n int, loc *time.Location) []float64 {
 	res := make([]float64, n)
 	slot := capacity.SlotStart(at)
